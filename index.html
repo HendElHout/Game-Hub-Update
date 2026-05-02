@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎮 GameHub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== HUB SCREEN ===== -->
+<div id="hub" class="hub-screen">
+  <div class="hub-bg"></div>
+  <div class="hub-content">
+    <div class="hub-logo">
+      <span class="logo-icon">🎮</span>
+      <h1>GameHub</h1>
+      <p>Choose your game</p>
+    </div>
+    <div class="game-cards">
+
+      <div class="game-card" onclick="launchGame('snake')">
+        <div class="card-icon">🐍</div>
+        <div class="card-info">
+          <h2>Snake</h2>
+          <p>Eat & grow — avoid yourself</p>
+        </div>
+        <div class="card-arrow">▶</div>
+      </div>
+
+      <div class="game-card" onclick="launchGame('puzzle')">
+        <div class="card-icon">🧩</div>
+        <div class="card-info">
+          <h2>Image Puzzle</h2>
+          <p>Slide the tiles — solve the image</p>
+        </div>
+        <div class="card-arrow">▶</div>
+      </div>
+
+      <div class="game-card" onclick="launchGame('racing')">
+        <div class="card-icon">🏎️</div>
+        <div class="card-info">
+          <h2>Car Racing</h2>
+          <p>Dodge the cars — beat your score</p>
+        </div>
+        <div class="card-arrow">▶</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== SNAKE GAME ===== -->
+<div id="snakeGame" class="game-wrapper hidden">
+  <button class="back-btn" onclick="backToHub()">← Back</button>
+  <div class="snake-container">
+    <div class="stats">
+      <div id="scoreBox">Score: 0</div>
+      <div id="hiscoreBox">HiScore: 0</div>
+    </div>
+    <div id="board"></div>
+  </div>
+</div>
+
+<!-- ===== PUZZLE GAME ===== -->
+<div id="puzzleGame" class="game-wrapper hidden">
+  <button class="back-btn" onclick="backToHub()">← Back</button>
+  <div class="puzzle-container">
+    <h2>Sliding Puzzle</h2>
+    <div id="boardPuzzle" class="puzzle-grid"></div>
+    <button class="game-btn" onclick="restartPuzzle()">🔀 New Image</button>
+  </div>
+</div>
+
+<!-- ===== RACING GAME ===== -->
+<div id="racingGame" class="game-wrapper hidden">
+  <button class="back-btn" onclick="backToHub()">← Back</button>
+  <div class="hud" id="racingHud">
+    <div id="score">Score: 0</div>
+    <div id="best">Best: 0</div>
+    <div id="level">Level: 1</div>
+  </div>
+  <div id="menu" class="race-menu">
+    <h1>🏎️ Car Racing</h1>
+    <p>Arrow Keys / WASD to move</p>
+    <button id="startBtn" class="game-btn">Start Game</button>
+  </div>
+  <div class="gameWrap"><div id="gameArea"></div></div>
+</div>
+
+<script src="snake.js"></script>
+<script src="puzzle.js"></script>
+<script src="game.js"></script>
+<script src="hub.js"></script>
+</body>
+</html>
